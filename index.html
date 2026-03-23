@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/x-icon" href="assets/logo.png"/>
+  <title>Voixa – Home</title>
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: url('assets/Wallpapers.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px 20px 20px 20px;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+      max-width: 900px;
+    }
+    .card {
+      width: 320px;
+      background: white;
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    }
+    .card h2 {
+      font-size: 1.8rem;
+      color: #1e40af;
+      margin-bottom: 16px;
+    }
+    .card p {
+      font-size: 1.1rem;
+      color: #4b5563;
+      margin-bottom: 24px;
+    }
+    .card .emoji {
+      font-size: 4.5rem;
+      margin-bottom: 16px;
+    }
+    .custom-header {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+      margin-bottom: 24px;
+      border-radius: 25px;
+    }
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .header-logo {
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .header-title {
+      font-weight: bold;
+      font-size: 2rem;
+      color: #1e40af;
+    }
+    .footer {
+      margin-top: auto;
+      padding: 40px 0 20px;
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+  </style>
+
+</head>
+<body>
+  <header class="custom-header">
+    <div class="header-content">
+      <img src="assets/logo.png" alt="Voixa Logo" width="48" height="48" class="header-logo"/>
+      <span class="header-title">Voixa</span>
+    </div>
+  </header>
+
+  <div id="bible-verse" style="background:#fffbe7; border-radius:16px; box-shadow:0 2px 8px rgba(0,0,0,0.08); padding:24px 18px; margin-bottom:24px; max-width:600px; text-align:center; font-size:1.15rem; color:#7c3aed; font-style:italic;"></div>
+
+  <div class="card-container">
+    <a href="bridge.html" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <div class="emoji">🌈</div>
+        <h2>How I Feel</h2>
+        <p>Drag the slider to show your comfort level and choose quick phrases</p>
+      </div>
+    </a>
+
+    <a href="bridge_needs.html" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <div class="emoji">📝</div>
+        <h2>What I Need</h2>
+        <p>Quickly select needs and requests for comfort, care, or urgent help</p>
+      </div>
+    </a>
+
+    <a href="games.html" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <div class="emoji">🧩🎲</div>
+        <h2>Calm Activities</h2>
+        <p>Play simple memory or matching games to relax and focus</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="footer">Voixa – Supporting communication & comfort</div>
+  <script>
+    const verses = [
+      { text: "The Lord is my shepherd; I shall not want.", ref: "Psalm 23:1" },
+      { text: "I can do all things through Christ who strengthens me.", ref: "Philippians 4:13" },
+      { text: "Cast all your anxiety on Him because He cares for you.", ref: "1 Peter 5:7" },
+      { text: "For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.", ref: "Jeremiah 29:11" },
+      { text: "Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.", ref: "Joshua 1:9" },
+      { text: "The Lord is near to all who call on him.", ref: "Psalm 145:18" },
+      { text: "Let all that you do be done in love.", ref: "1 Corinthians 16:14" },
+      { text: "Peace I leave with you; my peace I give you.", ref: "John 14:27" },
+      { text: "God is our refuge and strength, an ever-present help in trouble.", ref: "Psalm 46:1" },
+      { text: "Trust in the Lord with all your heart and lean not on your own understanding.", ref: "Proverbs 3:5" }
+    ];
+    function showRandomVerse() {
+      const v = verses[Math.floor(Math.random() * verses.length)];
+      document.getElementById('bible-verse').innerHTML = `“${v.text}”<br><span style="font-size:1rem; color:#4b5563;">${v.ref}</span>`;
+    }
+    showRandomVerse();
+  </script>
+</body>
+</html>

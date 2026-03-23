@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/x-icon" href="assets/logo.png"/>
+  <title>Voixa – Calm Activities</title>
+  <link rel="stylesheet" href="assets/bootstrap.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: url('assets/Wallpapers.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      color: #1f2937;
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header-area {
+      width: 90%;
+      max-width: 720px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #1e40af;
+      background: rgba(255,255,255,0.85);
+      border: 3px solid #60a5fa;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      min-width: 180px;
+    }
+
+    .back-btn:hover {
+      background: white;
+      border-color: #3b82f6;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+    }
+
+    .back-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .title-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 0 0 12px;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #1e40af;
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #4b5563;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #games-section {
+      width: 100%;
+      max-width: 760px;
+      background: white;
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      margin-bottom: 40px;
+    }
+
+    #games-section h2 {
+      text-align: center;
+      font-size: 1.85rem;
+      color: #1e40af;
+      margin-bottom: 32px;
+    }
+
+    .game-btn {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      margin: 16px auto;
+      padding: 20px 24px;
+      font-size: 1.35rem;
+      font-weight: 500;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      color: #1e40af;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .game-btn:hover {
+      background: #dbeafe;
+      border-color: #60a5fa;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37,99,235,0.12);
+    }
+
+    .game-btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    /* ── Memory Game ── */
+    #memory-game {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .memory-card {
+      aspect-ratio: 1;
+      background: #e5e7eb;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      transition: all 0.35s ease;
+      user-select: none;
+      touch-action: manipulation;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      width: 100%;
+      height: 100%;
+    }
+
+    .memory-card.flipped,
+    .memory-card.matched {
+      transform: rotateY(180deg);
+      background: #bfdbfe;
+    }
+
+    .memory-card.matched {
+      background: #6ee7b7;
+    }
+
+    /* ── Drag Game ── */
+    #drag-game {
+      display: none;
+      margin-top: 32px;
+    }
+
+    .targets,
+    .items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      margin: 28px 0;
+    }
+
+    .target {
+      width: 110px;
+      height: 110px;
+      border: 3px dashed #9ca3af;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .target.drag-over {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .item {
+      width: 110px;
+      height: 110px;
+      border-radius: 16px;
+      font-size: 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+      background: #dbeafe;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .item:active {
+      cursor: grabbing;
+    }
+
+    /* ── New Color Sort Game ── */
+    #color-sort-game {
+      display: none;
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .tubes {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    .tube {
+      width: 80px;
+      height: 320px;
+      border: 4px solid #64748b;
+      border-radius: 16px 16px 40px 40px;
+      background: #f8fafc;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    .segment {
+      height: 20%;
+      width: 100%;
+      transition: all 0.4s ease;
+    }
+
+    .colors {
+      background: linear-gradient(to bottom, #ef4444, #f59e0b, #10b981, #3b82f6);
+    }
+
+    #moves {
+      font-size: 1.3rem;
+      color: #1e40af;
+      margin: 16px 0;
+    }
+
+    .footer {
+      margin-top: auto;
+      padding: 48px 0 24px;
+      color: #6b7280;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    @media (max-width: 500px) {
+      .tube { width: 70px; height: 280px; }
+      .game-btn { font-size: 1.25rem; padding: 18px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-area">
+    <button class="back-btn" onclick="history.back()">
+      ← Back
+    </button>
+
+    <div class="title-wrapper">
+      <img src="assets/logo.png" alt="Voixa Logo" class="logo">
+      <h1>Voixa</h1>
+    </div>
+
+    <div class="subtitle">
+      Simple games to help relax and focus
+    </div>
+  </div>
+
+  <div id="games-section">
+    <h2>Choose an Activity</h2>
+    <button class="game-btn" onclick="showGame('memory')">Play Color Memory Game</button>
+    <button class="game-btn" onclick="showGame('drag')">Play Shape Matching</button>
+    <button class="game-btn" onclick="showGame('color')">Play Color Sort Puzzle</button>
+
+    <div id="memory-game"></div>
+
+    <div id="drag-game">
+      <div class="targets" id="targets"></div>
+      <div class="items" id="items"></div>
+    </div>
+
+    <div id="color-sort-game">
+      <div id="moves">Moves: 0</div>
+      <div class="tubes" id="tubes"></div>
+    </div>
+  </div>
+
+  <div class="footer">Voixa – Supporting communication & comfort</div>
+
+  <script>
+    let currentGame = null;
+    let moveCount = 0;
+
+    function showGame(type) {
+      document.getElementById('memory-game').style.display = type === 'memory' ? 'grid' : 'none';
+      document.getElementById('drag-game').style.display   = type === 'drag'   ? 'block' : 'none';
+      document.getElementById('color-sort-game').style.display = type === 'color' ? 'block' : 'none';
+
+      if (type === 'memory') initMemoryGame();
+      if (type === 'drag')   initDragGame();
+      if (type === 'color')  initColorSort();
+
+      currentGame = type;
+    }
+
+    // ── Memory Game (unchanged) ──
+    function initMemoryGame() {
+      const container = document.getElementById('memory-game');
+      container.innerHTML = '';
+
+      const colors = ['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#f97316','#06b6d4'];
+      const pairs = [...colors, ...colors].sort(() => Math.random() - 0.5);
+
+      let flipped = [];
+      let matched = 0;
+
+      pairs.forEach((color) => {
+        const card = document.createElement('div');
+        card.className = 'memory-card';
+        card.dataset.color = color;
+        card.innerHTML = '?';
+
+        card.addEventListener('click', () => {
+          if (flipped.length === 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+          card.classList.add('flipped');
+          card.style.backgroundColor = color;
+          card.innerHTML = '✔';
+          flipped.push(card);
+
+          if (flipped.length === 2) {
+            const [a, b] = flipped;
+            if (a.dataset.color === b.dataset.color) {
+              a.classList.add('matched');
+              b.classList.add('matched');
+              matched += 2;
+              flipped = [];
+              if (matched === pairs.length) alert("Great job! All matched 🎉");
+            } else {
+              setTimeout(() => {
+                a.classList.remove('flipped');
+                b.classList.remove('flipped');
+                a.style.backgroundColor = '#e5e7eb';
+                b.style.backgroundColor = '#e5e7eb';
+                a.innerHTML = '?';
+                b.innerHTML = '?';
+                flipped = [];
+              }, 1200);
+            }
+          }
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // ── Shape Matching (unchanged) ──
+    function initDragGame() {
+      const shapes = ['🔴','🟦','🟩','⭐'];
+      const targetsContainer = document.getElementById('targets');
+      const itemsContainer = document.getElementById('items');
+
+      targetsContainer.innerHTML = '';
+      itemsContainer.innerHTML = '';
+
+      shapes.forEach(shape => {
+        const t = document.createElement('div');
+        t.className = 'target';
+        t.dataset.shape = shape;
+        t.textContent = '?';
+        t.addEventListener('dragover', e => { e.preventDefault(); t.classList.add('drag-over'); });
+        t.addEventListener('dragleave', () => t.classList.remove('drag-over'));
+        t.addEventListener('drop', e => {
+          e.preventDefault();
+          t.classList.remove('drag-over');
+          const data = e.dataTransfer.getData('text');
+          if (data === shape) {
+            t.textContent = shape;
+            t.style.borderColor = '#10b981';
+            t.style.background = '#ecfdf5';
+          }
+        });
+        targetsContainer.appendChild(t);
+      });
+
+      const shuffled = [...shapes].sort(() => Math.random() - 0.5);
+      shuffled.forEach(shape => {
+        const item = document.createElement('div');
+        item.className = 'item';
+        item.draggable = true;
+        item.textContent = shape;
+        item.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text', shape);
+        });
+        itemsContainer.appendChild(item);
+      });
+    }
+
+    // ── New: Color Sort Puzzle ──
+    function initColorSort() {
+      const tubesContainer = document.getElementById('tubes');
+      tubesContainer.innerHTML = '';
+      moveCount = 0;
+      document.getElementById('moves').textContent = 'Moves: 0';
+
+      const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6'];
+      const segmentsPerTube = 4;
+      const numTubes = colors.length + 2; // 2 empty tubes
+
+      let tubesData = [];
+
+      // Create shuffled segments
+      let allSegments = [];
+      colors.forEach(c => {
+        for (let i = 0; i < segmentsPerTube; i++) allSegments.push(c);
+      });
+      allSegments.sort(() => Math.random() - 0.5);
+
+      // Distribute to tubes (first tubes get full, last two empty)
+      for (let i = 0; i < numTubes; i++) {
+        const tube = document.createElement('div');
+        tube.className = 'tube';
+        tube.dataset.index = i;
+
+        const tubeSegments = [];
+
+        if (i < colors.length) {
+          // Fill first tubes with mixed colors
+          for (let j = 0; j < segmentsPerTube; j++) {
+            const seg = document.createElement('div');
+            seg.className = 'segment';
+            seg.style.background = allSegments.pop() || '#ffffff';
+            tube.appendChild(seg);
+            tubeSegments.push(seg.style.background);
+          }
+        } else {
+          // Empty tubes
+          for (let j = 0; j < segmentsPerTube; j++) {
+            const seg = document.createElement('div');
+            seg.className = 'segment';
+            seg.style.background = 'transparent';
+            tube.appendChild(seg);
+            tubeSegments.push('transparent');
+          }
+        }
+
+        tubesData.push(tubeSegments);
+
+        tube.addEventListener('click', () => handleTubeClick(i));
+        tubesContainer.appendChild(tube);
+      }
+
+      window.tubesData = tubesData; // for access in handler
+    }
+
+    function handleTubeClick(fromIndex) {
+      const tubes = document.querySelectorAll('.tube');
+      const fromTube = tubes[fromIndex];
+      const fromSegments = window.tubesData[fromIndex];
+
+      // Find top color in from tube
+      let topColor = null;
+      let topCount = 0;
+      for (let i = fromSegments.length - 1; i >= 0; i--) {
+        if (fromSegments[i] !== 'transparent') {
+          topColor = fromSegments[i];
+          while (i - topCount >= 0 && fromSegments[i - topCount] === topColor) topCount++;
+          break;
+        }
+      }
+
+      if (!topColor) return; // empty
+
+      // Find possible to-tube
+      let toIndex = null;
+      for (let j = 0; j < window.tubesData.length; j++) {
+        if (j === fromIndex) continue;
+        const toSegments = window.tubesData[j];
+        let space = 0;
+        let topToColor = null;
+        for (let k = toSegments.length - 1; k >= 0; k--) {
+          if (toSegments[k] === 'transparent') space++;
+          else {
+            topToColor = toSegments[k];
+            break;
+          }
+        }
+
+        if (space > 0 && (topToColor === null || topToColor === topColor)) {
+          toIndex = j;
+          break; // pour to first possible
+        }
+      }
+
+      if (toIndex === null) return;
+
+      // Perform pour
+      const toTube = tubes[toIndex];
+      const toSegments = window.tubesData[toIndex];
+
+      // Remove from fromTube
+      for (let i = 0; i < topCount; i++) {
+        let lastNonEmpty = fromSegments.length - 1;
+        while (lastNonEmpty >= 0 && fromSegments[lastNonEmpty] === 'transparent') lastNonEmpty--;
+        if (lastNonEmpty >= 0) {
+          fromTube.children[lastNonEmpty].style.background = 'transparent';
+          fromSegments[lastNonEmpty] = 'transparent';
+        }
+      }
+
+      // Add to toTube
+      let insertPos = toSegments.length - 1;
+      while (insertPos >= 0 && toSegments[insertPos] === 'transparent') insertPos--;
+      insertPos++;
+
+      for (let i = 0; i < topCount; i++) {
+        if (insertPos < toSegments.length) {
+          toTube.children[insertPos].style.background = topColor;
+          toSegments[insertPos] = topColor;
+          insertPos++;
+        }
+      }
+
+      moveCount++;
+      document.getElementById('moves').textContent = `Moves: ${moveCount}`;
+
+      // Check win
+      let won = true;
+      window.tubesData.forEach(tube => {
+        const nonEmpty = tube.filter(c => c !== 'transparent');
+        if (nonEmpty.length > 0 && new Set(nonEmpty).size > 1) won = false;
+      });
+
+      if (won) {
+        setTimeout(() => alert("Beautiful! All colors sorted 🌈"), 400);
+      }
+    }
+  </script>
+
+</body>
+</html>

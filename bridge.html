@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/x-icon" href="assets/logo.png"/>
+  <title>Voixa – What I Feel</title>
+  <link rel="stylesheet" href="assets/bootstrap.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: url('assets/Wallpapers.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      color: #1f2937;
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header-area {
+      width: 90%;
+      max-width: 720px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .title-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;                    /* space between logo and text */
+      flex-wrap: wrap;
+      margin: 0 0 12px;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;               /* bigger padding */
+      font-size: 1.35rem;               /* noticeably larger text */
+      font-weight: 600;
+      color: #1e40af;
+      background: rgba(255,255,255,0.85);
+      border: 3px solid #60a5fa;        /* thicker border */
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      min-width: 180px;                 /* prevents it from being too narrow */
+    }
+
+    .back-btn:hover {
+      background: white;
+      border-color: #3b82f6;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+    }
+
+    .back-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .title-wrapper {
+      text-align: center;
+      margin: 0 0 32px;
+    }
+    h1 {
+      font-size: 2.8rem;                /* slightly larger title to match the bigger button feel */
+      font-weight: 800;
+      color: #1e40af;
+      margin: 0 0 10px;
+    }
+    .subtitle {
+      font-size: 1.2rem;
+      color: #4b5563;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .gradient-bar {
+      width: 90%;
+      max-width: 720px;
+      height: 90px;
+      border-radius: 45px;
+      margin: 16px 0 40px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      overflow: hidden;
+      touch-action: none;
+    }
+    .gradient {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, #00ff00, #ccff00, #ffff00, #ff9900, #ff0000);
+    }
+    .selector {
+      position: absolute;
+      top: -24px;
+      width: 28px;
+      height: 138px;
+      background: white;
+      border: 5px solid #111;
+      border-radius: 14px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+      transition: left 0.1s ease-out;
+    }
+
+    /* ──────────────────────────────────────────────── */
+    /* The rest of your styles remain unchanged          */
+    /* ──────────────────────────────────────────────── */
+
+    .suggestions {
+      width: 90%;
+      max-width: 720px;
+      display: grid;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    @media (min-width: 600px) {
+      .suggestions { grid-template-columns: repeat(3, 1fr); }
+    }
+    .suggestion {
+      background: white;
+      border: 2px solid #d1d5db;
+      border-radius: 16px;
+      padding: 20px;
+      font-size: 1.4rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .suggestion:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+      border-color: #3b82f6;
+    }
+    .suggestion.selected {
+      border-color: #10b981;
+      background: #ecfdf5;
+      box-shadow: 0 6px 16px rgba(16,185,129,0.3);
+    }
+
+    .controls {
+      display: flex;
+      gap: 16px;
+      margin: 16px 0 32px;
+      align-items: center;
+    }
+    .btn-icon {
+      width: 64px;
+      height: 64px;
+      font-size: 2.5rem;
+      background: #8b5cf6;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(139,92,246,0.4);
+      transition: all 0.2s;
+    }
+    .btn-icon.speaking {
+      transform: scale(1.14);
+      background: #7c3aed;
+    }
+    .btn-icon:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    #tts-unsupported {
+      color: #dc2626;
+      font-weight: bold;
+      margin: 16px 0 24px;
+      text-align: center;
+      max-width: 720px;
+      display: none;
+    }
+
+    #nurse-call {
+      margin: 32px 0 48px;
+      width: 90%;
+      max-width: 720px;
+      background: #dc2626;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 28px;
+      border-radius: 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(220,38,38,0.4);
+      transition: all 0.2s;
+      border: none;
+    }
+    #nurse-call:active {
+      transform: scale(0.97);
+    }
+
+    #urgent-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(220,38,38,0.92);
+      color: white;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: bold;
+      z-index: 9999;
+      text-align: center;
+      padding: 20px;
+    }
+    #urgent-overlay button {
+      margin-top: 40px;
+      padding: 20px 40px;
+      font-size: 1.8rem;
+      background: white;
+      color: #dc2626;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .footer {
+      margin-top: auto;
+      padding: 48px 0 24px;
+      color: #6b7280;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-area">
+    <button class="back-btn" onclick="history.back()">
+      ← Back
+    </button>
+
+    <div class="title-wrapper">
+      <img src="assets/logo.png" alt="Voixa Logo" class="logo">
+      <h1>Voixa</h1>
+    </div>
+
+    <div class="subtitle">
+      Drag across the spectrum to show how you feel – tap to hear it spoken aloud
+    </div>
+  </div>
+
+  <div class="gradient-bar" id="gradientBar">
+    <div class="gradient"></div>
+    <div class="selector" id="selector"></div>
+  </div>
+
+  <div class="controls">
+    <button id="speak-btn" class="btn-icon" title="Re-read current selection">🔊</button>
+  </div>
+
+  <div id="tts-unsupported">
+    Text-to-speech not supported in this browser. Try Chrome or Edge.
+  </div>
+
+  <div class="suggestions" id="suggestions"></div>
+
+  <button id="nurse-call">🚨 NURSE CALL / URGENT HELP 🚨</button>
+
+  <div id="urgent-overlay">
+    <div>URGENT HELP REQUESTED</div>
+    <div style="font-size:1.6rem; margin:20px 0;">
+      Sound is playing – help is being called
+    </div>
+    <button id="stop-urgent">STOP ALARM (Caregiver)</button>
+  </div>
+
+  <div class="footer">
+    Voixa – Supporting communication & comfort
+  </div>
+
+  <script>
+    // Your JavaScript remains unchanged
+    const bar = document.getElementById('gradientBar');
+    const selector = document.getElementById('selector');
+    const suggestionsContainer = document.getElementById('suggestions');
+    const speakBtn = document.getElementById('speak-btn');
+    const ttsUnsupported = document.getElementById('tts-unsupported');
+
+    const suggestionSets = [
+      ["Thank you", "What’s the weather like outside?", "You're a kind person", "I'm feeling much steadier on my feet today.", "I'm looking forward to going home"],
+      ["I feel fine", "The room feels nice", "I'm a little bit cold", "I’m ready to try and sit in the chair for a little while if you have time to help me", "It's too hot"],
+      ["I wanna see my son/daughter... it's been a while", "I wanna tell you something I've been feeling recently", "I miss going outside", "Is it normal to feel this way after the procedure?", "Can you explain the test results again?"],
+      ["I’m terrified of the surgery tomorrow", "I feel like I’m a burden to my family", "It’s hard to keep fighting when the news from the doctor is always bad", "I feel depressed", "I am feeling sorry for all the bad things I've done to my loved ones"],
+      ["I don't see the point in taking these meds anymore; nothing matters", "I feel like I can't breathe, but my chest doesn't hurt—everything is just closing in", "I just want to go to sleep and never wake up again", "Please don't leave me alone. If you leave, I don't think I'll be okay", "Everything is too loud and too bright! Please make it all stop!"]
+    ];
+
+    const synth = window.speechSynthesis;
+    if (!synth) {
+      ttsUnsupported.style.display = 'block';
+      speakBtn.disabled = true;
+    }
+
+    let currentUtterance = null;
+
+    function speakText(text) {
+      if (!synth || !text.trim()) return;
+      synth.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      const voices = synth.getVoices();
+      const preferred = voices.find(v => v.name.includes('Google') || v.name.includes('Natural') || (v.lang === 'en-US' && v.name.includes('Premium'))) || voices.find(v => v.lang.startsWith('en'));
+      if (preferred) utterance.voice = preferred;
+      utterance.rate = 1.0;
+      utterance.pitch = 1.05;
+      utterance.volume = 1.0;
+      utterance.onstart = () => speakBtn.classList.add('speaking');
+      utterance.onend = utterance.onerror = () => speakBtn.classList.remove('speaking');
+      currentUtterance = utterance;
+      synth.speak(utterance);
+    }
+
+    function updateSuggestions(percentage) {
+      let zone = 0;
+      if      (percentage >= 0.80) zone = 4;
+      else if (percentage >= 0.60) zone = 3;
+      else if (percentage >= 0.40) zone = 2;
+      else if (percentage >= 0.20) zone = 1;
+      else                         zone = 0;
+
+      suggestionsContainer.innerHTML = '';
+      suggestionSets[zone].forEach(text => {
+        const div = document.createElement('div');
+        div.className = 'suggestion';
+        div.textContent = text;
+        div.addEventListener('click', () => {
+          document.querySelectorAll('.suggestion').forEach(s => s.classList.remove('selected'));
+          div.classList.add('selected');
+          speakText(text);
+        });
+        suggestionsContainer.appendChild(div);
+      });
+    }
+
+    function moveSelector(clientX) {
+      const rect = bar.getBoundingClientRect();
+      let x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+      selector.style.left = x + 'px';
+      updateSuggestions(x / rect.width);
+    }
+
+    bar.addEventListener('mousedown', e => {
+      moveSelector(e.clientX);
+      const onMove = ev => moveSelector(ev.clientX);
+      const onUp = () => {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+      };
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+
+    bar.addEventListener('touchstart', e => { e.preventDefault(); moveSelector(e.touches[0].clientX); }, {passive:false});
+    bar.addEventListener('touchmove', e => { e.preventDefault(); moveSelector(e.touches[0].clientX); }, {passive:false});
+
+    moveSelector(bar.getBoundingClientRect().left + bar.offsetWidth * 0.1);
+
+    speakBtn.addEventListener('click', () => {
+      const selected = document.querySelector('.suggestion.selected');
+      const text = selected ? selected.textContent : "No selection yet.";
+      speakText(text);
+    });
+
+    if (synth) {
+      synth.onvoiceschanged = () => { synth.getVoices(); };
+    }
+
+    let audioCtx = null;
+    let oscillator = null;
+    let gainNode = null;
+
+    function startUrgentAlarm() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (oscillator) oscillator.stop();
+
+      oscillator = audioCtx.createOscillator();
+      gainNode = audioCtx.createGain();
+
+      oscillator.type = 'square';
+      oscillator.frequency.setValueAtTime(880, audioCtx.currentTime);
+      gainNode.gain.setValueAtTime(0.35, audioCtx.currentTime);
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      oscillator.start();
+      document.getElementById('urgent-overlay').style.display = 'flex';
+    }
+
+    function stopUrgentAlarm() {
+      if (oscillator) {
+        oscillator.stop();
+        oscillator = null;
+      }
+      document.getElementById('urgent-overlay').style.display = 'none';
+    }
+
+    document.getElementById('nurse-call').addEventListener('click', startUrgentAlarm);
+    document.getElementById('stop-urgent').addEventListener('click', stopUrgentAlarm);
+  </script>
+
+</body>
+</html>
